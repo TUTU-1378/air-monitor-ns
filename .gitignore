@@ -1,0 +1,59 @@
+# 大文件 / 压缩包
+*.zip
+*.rar
+*.tar.gz
+*.7z
+
+# Tomcat 服务器目录
+apache-tomcat-9.0.120/
+
+# 部署相关大目录
+deploy-kylin/
+
+# 图片（二进制）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+
+# Shapefile 二进制数据
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+
+# Node.js 依赖
+node_modules/
+
+# ZCode / Claude 内部文件
+.zcode/
+.claude/
+
+# IDE / 系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 编译产物
+target/
+build/
+*.class
+*.jar
+*.war
+
+# 日志
+*.log
+logs/
+
+# === 本地凭据 / 运行时生成物（勿提交）===
+# application.yml 含本地达梦库密码，文件自身注明"勿提交公开仓库"；克隆后复制 application.yml.example
+server/src/main/resources/application.yml
+# run-local.bat 为本机启动脚本，文件头注明"仅本机用，勿提交仓库"
+server/run-local.bat
+# 风场/小时数据缓存：启动时由 WindFieldPrecomputeTask 自动重生成（保留 zhenjie.geojson 边界源文件）
+server/src/main/resources/static/vendor/data/air-hour-*.json
+server/src/main/resources/static/vendor/data/wind-field-*.json

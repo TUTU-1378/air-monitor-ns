@@ -1,0 +1,42 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: air-oracle-server
+  datasource:
+    # 达梦数据库连接。实际凭据请复制本文件为 application.yml 后填入（application.yml 已被 .gitignore 排除）。
+    # 南山区库 schema DW_AIR；密码含特殊字符时用单引号包裹。
+    url: jdbc:dm://localhost:5236
+    username: SYSDBA
+    password: 'YOUR_DM_PASSWORD'
+    driver-class-name: dm.jdbc.driver.DmDriver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      # 连接有效性检测：从池取连接时校验，避免拿到死连接。
+      connection-test-query: SELECT 1 FROM dual
+      validation-timeout: 5000
+      keepalive-time: 120000
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: yyyy-MM-dd HH:mm:ss
+
+logging:
+  level:
+    com.example.air: DEBUG
+
+# 风场预计算定时任务
+windfield:
+  # dev（cwd=server/）下可写的源资源目录；war/外部Tomcat 下相对路径不可写时自动回退到 fallback-dir。
+  output-dir: src/main/resources/static/vendor/data
+  # 部署时（war/外部Tomcat/java -jar 从非 server 目录启动）的可写回退目录，由 StaticResourceConfig 暴露给前端。
+  fallback-dir: ${user.home}/.air-monitor/vendor-data
+  # 启动 + 每天 03:00 预生成最近 N 天的风场/air-hour 文件（前端切任意历史日期秒回文件）。设 40 天覆盖近期历史。
+  days: 40
+  # 每小时 :15 刷新最近 N 天文件 + 清这些天 byDate 内存缓存（数据仍在入库/被修正的近期天数才需频繁刷新）。
+  refresh-days: 3
